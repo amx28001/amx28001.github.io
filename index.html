@@ -203,7 +203,7 @@ footer summary{cursor:pointer;color:var(--navy);font-weight:500;min-height:40px;
 <div class="f"><label>性別</label><div class="seg" id="sex"><button type="button" data-v="2" aria-pressed="true">女</button><button type="button" data-v="1" aria-pressed="false">男</button></div></div>
 <div class="f bdf"><label for="by">生日（民國）<small id="ageHint">保險年齡 55 歲</small></label><div class="bd"><div class="in"><select id="by" aria-label="出生年（民國）"></select><span>年</span></div><div class="in"><select id="bm" aria-label="出生月"></select><span>月</span></div><div class="in"><select id="bdd" aria-label="出生日"></select><span>日</span></div></div><input id="age" type="hidden" value="55"></div>
 <div class="f"><label for="prem">躉繳保費<small>最低 20 萬</small></label><div class="in"><input id="prem" type="number" inputmode="decimal" value="100" step="10" min="20"><span>萬</span></div></div>
-<div class="f"><label>型別<small id="typHint">甲型：保額內含帳戶價值</small></label><div class="seg" id="typ"><button type="button" data-v="A" aria-pressed="true">甲型</button><button type="button" data-v="B" aria-pressed="false">乙型</button></div></div>
+<div class="f"><label>型別<small id="typHint">甲型：保額或帳戶價值取其大</small></label><div class="seg" id="typ"><button type="button" data-v="A" aria-pressed="true">甲型</button><button type="button" data-v="B" aria-pressed="false">乙型</button></div></div>
 <div class="f"><label>基本保額<small id="saHint">最低保費成本較少</small></label><div class="seg" id="sam"><button type="button" data-v="lo" aria-pressed="true">最低</button><button type="button" data-v="hi" aria-pressed="false">最高</button></div></div>
 <div class="f"><label for="g">投資報酬率<small>基金與全委帳戶適用</small></label><div class="in"><input id="g" type="number" inputmode="decimal" value="6" step="0.5" min="-20" max="30"><span>%</span></div></div>
 <div class="f"><label>健康管理折扣<small>第 2 年起保險成本 95 折</small></label><div class="seg" id="hd"><button type="button" data-v="0" aria-pressed="true">不計</button><button type="button" data-v="1" aria-pressed="false">計入</button></div></div>
@@ -289,7 +289,7 @@ function meta(){FUNDS.forEach((f,i)=>{
  $('mt'+i).textContent=t})}
 renderFunds();meta();
 function seg(id,cb){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v);run()})}
-seg('sex',v=>sex=+v);seg('typ',v=>{typ=v;$('typHint').textContent=v==='A'?'甲型：保額內含帳戶價值':'乙型：保額＋帳戶價值'});seg('sam',v=>sam=v);seg('hd',v=>hd=v==='1');seg('adj',v=>adj=v==='1');
+seg('sex',v=>sex=+v);seg('typ',v=>{typ=v;$('typHint').textContent=v==='A'?'甲型：保額或帳戶價值取其大':'乙型：保額＋帳戶價值'});seg('sam',v=>sam=v);seg('hd',v=>hd=v==='1');seg('adj',v=>adj=v==='1');
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',run));
 // 出生年月日（民國）→ 保險年齡：足歲，未滿一年的零數超過六個月加算一歲
 {const now=new Date(),T=new Date(now.getFullYear(),now.getMonth(),now.getDate()),ny=T.getFullYear()-1911,by=$('by'),bm=$('bm'),bd=$('bdd');
