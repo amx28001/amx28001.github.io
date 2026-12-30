@@ -143,13 +143,14 @@ th{position:sticky;top:0;z-index:1}
 .il table{font-size:14px}
 .il th,.il td{border:1px solid var(--ink);padding:5px 8px}
 .il th{background:light-dark(#cfe2f7,#2a3a52);color:var(--ink);text-align:center;white-space:nowrap;line-height:1.35;font-weight:500}
-.il td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.il td{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
 .il td:nth-child(1),.il td:nth-child(2){text-align:center}
 .il tbody tr:nth-child(5n) td{border-bottom-width:2px}
 .il th{white-space:normal;min-width:3em}
 @media(max-width:1100px){.il table{font-size:12.5px}.il th,.il td{padding:4px 5px}.il th{font-size:12px}}
 .il table.xdense{font-size:10.5px!important}.il table.xdense th,.il table.xdense td{padding:3px 2px!important}.il table.xdense th{font-size:10px!important}
 @media(max-width:860px){.il table.xdense{font-size:9.5px!important}.il table.xdense th{font-size:9px!important}.il table.xdense th,.il table.xdense td{padding:2px 1px!important}}
+.ilwarn{margin:0 0 10px;padding:10px 12px;border:1px solid #b5452f;background:light-dark(#fbeae5,#3a1f1a);color:light-dark(#8a2c1a,#f3b6a8);border-radius:6px;font-size:14px;font-weight:600}
 .il td.cum{color:var(--navy,#1d2a44);font-weight:600}
 .il table.dense{font-size:12px}.il table.dense th,.il table.dense td{padding:4px 4px}.il table.dense th{font-size:11.5px}
 @media(max-width:1100px){.il table.dense{font-size:11.5px}.il table.dense th,.il table.dense td{padding:3px 3px}.il table.dense th{font-size:11px}}
@@ -232,7 +233,7 @@ footer summary{cursor:pointer;color:var(--navy);font-weight:500;min-height:40px;
 <section class="card ilcard">
 <div class="tbar"><h2>投保利益表</h2><div class="tact"><span id="pdfMsg" class="pmsg" aria-live="polite"></span><button type="button" id="pdfBtn" class="pbtn">開啟 PDF</button></div></div>
 <div class="ilt">投保利益表</div>
-<div id="ihd"></div>
+<p class="ilwarn" id="ilWarn" hidden></p><div id="ihd"></div>
 <div class="tw il"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
 <p class="note" id="tn"></p>
 </section>
@@ -279,6 +280,11 @@ ${f.dm?`<label class="fi"><span>提解再投入原帳戶</span><span class="in">
   else{$('w'+i).value=0;$('o'+i).value='';if($('rv'+i))$('rv'+i).value=0;
    FUNDS.map((g,j)=>j).filter(j=>isOn(j)&&num('o'+j)>0).sort((x,y)=>num('o'+x)-num('o'+y)).forEach((j,k)=>$('o'+j).value=k+1)}
   run()}));
+ FUNDS.forEach((f,i)=>$('o'+i).addEventListener('change',()=>{
+  const on=FUNDS.map((g,j)=>j).filter(j=>isOn(j));const n=on.length;if(!isOn(i)||n<2)return;
+  let k=Math.round(num('o'+i));if(!(k>=1))return;k=Math.min(k,n);$('o'+i).value=k;
+  const rest=on.filter(j=>j!==i).sort((x,y)=>(num('o'+x)||99)-(num('o'+y)||99)||x-y);
+  let v=1;rest.forEach(j=>{if(v===k)v++;$('o'+j).value=v++});run()}));
 }
 const pct=v=>v==null?'—':(v>0?'+':'')+v.toFixed(2)+'%';
 const fq={12:'月配',4:'季配',2:'半年配',1:'年配'};
@@ -359,7 +365,7 @@ function sim(){
   const av=val(),fv={};act.forEach(f=>fv[f.c]=f.u*f.nav*f.x);
   const sc=y===1?.02:y===2?.01:0;
   rows.push({y,a,cash,rein,coi,etf:etfY,cum,av,sp,sa,sv:Math.round(inv()*(1-sc)+sp),dth:av<=1?0:typ==='A'?Math.max(av,sa):sa+av,lap:av<=1,fc,fv});
-  if(av<=1){lapse=lapse||a;for(let yy=y+1,aa=a+1;aa<=110;yy++,aa++)rows.push({y:yy,a:aa,cash:0,rein:0,coi:0,cum,av:0,sp:0,sa,sv:0,dth:0,lap:true,fc:{},fv:{}});break}
+  if(av<=1){lapse=lapse||a;for(let yy=y+1,aa=a+1;aa<=110;yy++,aa++)rows.push({y:yy,a:aa,cash:0,rein:0,coi:0,cum,av:0,sp:0,sa,sv:0,dth:0,lap:true,pad:true,fc:{},fv:{}});break}
  }
  return{age,P,sa:sa0,pe,fee,net,rows,cum,be,m1:m1||0,lapse,fs,act,ord,fx,r,adjLog,warn,note};
 }
@@ -368,7 +374,7 @@ function run(){
  {const act=FUNDS.map((f,j)=>j).filter(j=>isOn(j)),os=act.map(j=>num('o'+j));act.forEach(j=>{const o=num('o'+j);$('o'+j).closest('.in').classList.toggle('bad',!(o>0)||os.filter(x=>x===o).length>1)});FUNDS.forEach((f,j)=>{if(!isOn(j))$('o'+j).closest('.in').classList.remove('bad')})}
  {const P=num('prem')*1e4,pe=P<2e6?.05:P<5e6?.04:P<1e7?.03:.02,net=P-Math.round(P*pe);FUNDS.forEach((f,i)=>{const w=num('w'+i);$('am'+i).textContent=w>0?`約 $${Math.round(net*w/100).toLocaleString()}`:''})}
  const tw=FUNDS.reduce((s,f,i)=>s+num('w'+i),0);
- $('sum').className='sum'+(Math.abs(tw-100)>1e-6?' bad':'');$('sum').innerHTML=`<span>配置合計</span><b>${tw}%</b>`;
+ $('sum').className='sum'+(Math.abs(tw-100)>1e-6?' bad':'');{const wn=$('ilWarn');const bad=tw>0&&Math.abs(tw-100)>1e-6;wn.hidden=!bad;if(bad)wn.textContent=`⚠ 標的配置合計 ${tw}%，${tw>100?'超過':'未達'} 100%，請調整配置比例；下表暫依各標的比例換算成 100% 試算，僅供參考。`}$('sum').innerHTML=`<span>配置合計</span><b>${tw}%</b>`;
  const o=sim();
  if(o.err){$('m1').textContent='—';['net','sa','cum','be'].forEach(k=>$(k).textContent='—');$('msg').textContent=o.err;$('tb').innerHTML='';$('th').innerHTML='';$('tn').textContent='';return}
  $('m1').textContent=N(o.rows[0].cash/12);
@@ -383,11 +389,11 @@ function run(){
  $('msg').innerHTML=t;
  const fc=o.act.filter(f=>!f.virt).map(f=>f.c),hasE=o.act.some(f=>f.etf),isE=c=>!!o.act.find(f=>f.c===c&&f.etf),isD=c=>!!o.act.find(f=>f.c===c&&f.dm),nCum=fc.filter(c=>!isE(c)&&!isD(c)).length;
  const nf=v=>Math.round(v).toLocaleString();
- $('ihd').innerHTML=`<table class="ilh"><tr><th>被保險人</th><th>保險種類</th><th>險種代號</th><th>首年度保額</th></tr><tr><td>客戶（${sex===2?'女':'男'}・${o.age} 歲）</td><td>變額壽險(${typ==='A'?'甲':'乙'}型)</td><td>${typ==='A'?'UOSA':'UOSB'}</td><td>${nf(o.sa)} 元</td></tr></table>
+ $('ihd').innerHTML=`<table class="ilh"><tr><th>被保險人</th><th>保險種類</th><th>首年度保額</th></tr><tr><td>客戶（${sex===2?'女':'男'}・${o.age} 歲）</td><td>變額壽險(${typ==='A'?'甲':'乙'}型)</td><td>${nf(o.sa)} 元</td></tr></table>
 <div class="ilm"><span>假設投資報酬率：${num('g').toFixed(2)}%</span><span>保單計價幣別：新臺幣</span><span>單位：元</span></div>`;
  $('th').innerHTML=`<tr><th>保險<br>年度</th><th>保險<br>年齡</th><th>當年度<br>保險費</th><th>保費費用</th><th>保險成本</th>${hasE?'<th>ETF<br>費用</th>':''}<th>年度末<br>保單帳戶價值</th><th>年度末身故／<br>完全失能保障</th><th>年度末<br>解約金</th>${fc.map(c=>isE(c)?`<th>${c}<br>年度末價值</th>`:isD(c)?`<th>${c}<br>提解</th>`:`<th>${c}<br>配息</th><th>${c}<br>累積已領</th>`).join('')}</tr>`;
  $('th').closest('table').classList.toggle('dense',8+fc.length+nCum+(hasE?1:0)>10);$('th').closest('table').classList.toggle('xdense',8+fc.length+nCum+(hasE?1:0)>14);
- const CU={};fc.forEach(c=>CU[c]=0);$('tb').innerHTML=o.rows.map(r=>{return `<tr class="${r.lap?'lap':''}"><td>${r.y}</td><td>${r.a}</td><td>${r.y===1?nf(o.P):''}</td><td>${r.y===1?nf(o.fee):''}</td><td>${nf(r.coi)}</td>${hasE?`<td>${nf(r.etf||0)}</td>`:''}<td>${nf(r.av)}</td><td>${nf(r.dth)}</td><td>${nf(r.sv)}</td>${fc.map(c=>isE(c)?`<td>${nf(r.fv[c]||0)}</td>`:isD(c)?`<td>${nf(r.fc[c]?.pay||0)}</td>`:`<td>${nf(r.fc[c]?.pay||0)}</td><td class="cum">${nf(CU[c]+=(r.fc[c]?.pay||0))}</td>`).join('')}</tr>`}).join('');
+ const CU={};fc.forEach(c=>CU[c]=0);$('tb').innerHTML=o.rows.map(r=>{if(r.pad)return `<tr class="lap"><td>${r.y}</td><td>${r.a}</td>${'<td></td>'.repeat(6+fc.length+nCum+(hasE?1:0))}</tr>`;return `<tr class="${r.lap?'lap':''}"><td>${r.y}</td><td>${r.a}</td><td>${r.y===1?nf(o.P):''}</td><td>${r.y===1?nf(o.fee):''}</td><td>${nf(r.coi)}</td>${hasE?`<td>${nf(r.etf||0)}</td>`:''}<td>${nf(r.av)}</td><td>${nf(r.dth)}</td><td>${nf(r.sv)}</td>${fc.map(c=>isE(c)?`<td>${nf(r.fv[c]||0)}</td>`:isD(c)?`<td>${nf(r.fc[c]?.pay||0)}</td>`:`<td>${nf(r.fc[c]?.pay||0)}</td><td class="cum">${nf(CU[c]+=(r.fc[c]?.pay||0))}</td>`).join('')}</tr>`}).join('');
  $('tn').textContent=`${sex===2?'女':'男'}性 ${o.age} 歲投保・${typ==='A'?'甲型':'乙型'}・投資報酬率每年 ${num('g')}%・美元標的以央行 ${FX.date.slice(5).replace('-','/')} 收盤匯率 ${o.fx} 換算${hd?'・健康管理折扣 5%':''}${adj?'・自動調整基本保額':''}。年齡為各保單年度開始時的保險年齡；金額皆為台幣。`;
  last_=o;
 }
