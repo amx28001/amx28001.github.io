@@ -75,13 +75,14 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .pvbar{flex-wrap:wrap}.pvbar b{flex:1;font-weight:500;font-size:15px}.pvbar span{font-size:13px;color:#cfd6e2}
 .pvbar button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #fff4;background:#fff1;color:#fff;font:inherit;font-size:15px;cursor:pointer}
 .pvbar button#pvSave{background:#c9a24a;border-color:#c9a24a;color:#1d2430;font-weight:600}
-.pvbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px;display:flex;justify-content:center}
-.pvbody img{-webkit-touch-callout:default;user-select:auto;width:100%;max-width:900px;height:auto;align-self:flex-start;background:#fff;box-shadow:0 4px 24px #0006}
+.pvbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pvbody img{-webkit-touch-callout:default;user-select:auto;width:100%;max-width:900px;height:auto;flex:none;background:#fff;box-shadow:0 4px 24px #0006}
 .pdfpage{position:absolute;left:0;top:0;z-index:-9;width:1000px;padding:16px;background:#fff;color:#111;color-scheme:light;--ink:#111;--bg:#fff;--card:#fff;--mute:#555;--red:#a8432f;font:13px/1.4 "Noto Sans TC",sans-serif}
 .pdfpage .il table{width:100%;font-size:12px!important}.pdfpage .il th,.pdfpage .il td{padding:2px 4px!important;white-space:nowrap}.pdfpage .il th{font-size:11.5px!important;white-space:normal}.pdfpage .ilt{font-size:20px;padding:6px}
 .pdfpage .il{border:1px solid #111}
 .pdfpage th{position:static!important}
 .pdfpage .ilt,.pdfpage .il th,.pdfpage .ilh th{background:#cfe2f7!important;color:#111!important}
+.pdfpage.pg{padding:0;overflow:hidden;display:flex;flex-direction:column}.pdfpage.pg .il table{font-size:var(--fs)!important}.pdfpage.pg .il th{font-size:calc(var(--fs) - .5px)!important}.pdfpage.pg .il th,.pdfpage.pg .il td{padding:3px 4px!important}.pdfpage.pg .pf{margin-top:auto;padding-top:6px}.pdfpage .ilt.sm{font-size:14px;padding:4px;letter-spacing:.1em}.pdfpage.pg .pf{flex-direction:column-reverse;gap:2px}.pdfpage.pg .pf .pn{text-align:center}.pdfpage .pf .nt{text-align:left}
 .pdfpage .pf{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:#555;margin-top:8px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 .card h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 14px}
@@ -240,7 +241,7 @@ footer summary{cursor:pointer;color:var(--navy);font-weight:500;min-height:40px;
 
 <footer><details><summary>試算方式與注意事項</summary>依保險單條款（115.12.11 版）及商品說明書，以預估方式呈現：躉繳保險費扣除保費費用（200 萬以內 5%、200～500 萬 4%、500～1,000 萬 3%、1,000 萬以上 2%）後，依配置比例買入各標的單位數（ETF 先扣申購手續費：國內 0.5%、國外 1%）。各標的價值依各自的預估年報酬率逐月成長，並於每保單週月日扣除保險成本（淨危險保額×附表五費率；甲型淨危險保額＝基本保額減保單帳戶價值，乙型＝基本保額），依指定順序贖回標的單位數，不足時由其他標的依價值比例扣；扣完保險成本後再自 ETF 扣帳戶管理費（國內每月 0.06%、國外每月 0.1%）；帳戶價值不足扣保險成本即進入寬限期。表中「ETF 費用」為 ETF 申購手續費與帳戶管理費合計。每月配息／提解以「持有單位數×目前每單位金額×每年次數÷12×匯率」預估，領現金的部分僅作為現金流參考、不從帳戶價值扣除；提解及配息後淨值維持原價；全委帳戶指定再投入的部分，以當時淨值買回單位數，帳戶價值隨之增加。0050 與 S&P 500 ETF 試算不配息，價值依預估年報酬率累積。第 1、2 年解約費用 2%、1%。美元標的以央行收盤匯率試算。實際配息與提解非保證，來源可能為本金，實際淨值會因配息而下降；實際以保險公司建議書及保單條款為準。本頁僅供理財教育參考。</details></footer>
 </div>
-<div class="pv" id="pv" hidden role="dialog" aria-label="投保利益表 PDF"><div class="pvbar"><b>投保利益表（A4）</b><span id="pvMsg" aria-live="polite"></span><button type="button" id="pvSave" hidden>分享 PDF</button><button type="button" id="pvImgSave" hidden>分享圖片</button><button type="button" id="pvCopy">複製圖片</button><button type="button" id="pvClose">關閉</button></div><div class="pvbody"><img id="pvImg" alt="投保利益表"></div><p class="pvtip">按「分享」可直接傳 LINE、存到檔案或列印；也可以長按圖片存到照片。</p></div>
+<div class="pv" id="pv" hidden role="dialog" aria-label="投保利益表 PDF"><div class="pvbar"><b id="pvTitle">投保利益表（A4）</b><span id="pvMsg" aria-live="polite"></span><button type="button" id="pvSave" hidden>分享 PDF</button><button type="button" id="pvImgSave" hidden>分享圖片</button><button type="button" id="pvCopy">複製圖片</button><button type="button" id="pvClose">關閉</button></div><div class="pvbody" id="pvImgs"></div><p class="pvtip">按「分享」可直接傳 LINE、存到檔案或列印；也可以長按圖片存到照片。</p></div>
 <script>
 {
 const COI={"1": [0.27, 0.16, 0.14, 0.12, 0.1, 0.1, 0.09, 0.09, 0.1, 0.1, 0.1, 0.11, 0.13, 0.15, 0.19, 0.25, 0.28, 0.32, 0.34, 0.36, 0.36, 0.37, 0.38, 0.39, 0.39, 0.41, 0.42, 0.43, 0.45, 0.47, 0.55, 0.58, 0.62, 0.67, 0.73, 0.81, 0.89, 0.97, 1.06, 1.16, 1.27, 1.39, 1.51, 1.64, 1.78, 2.01, 2.17, 2.34, 2.52, 2.71, 2.89, 3.1, 3.32, 3.56, 3.82, 4.22, 4.51, 4.84, 5.19, 5.57, 6.22, 6.67, 7.18, 7.74, 8.37, 9.39, 10.19, 11.12, 12.18, 13.36, 15.42, 16.86, 18.43, 20.14, 22.02, 23.9, 26.17, 28.66, 31.41, 34.4, 37.65, 41.15, 44.93, 49.04, 53.53, 58.46, 63.9, 69.89, 76.25, 82.96, 90.68, 99.6, 108.45, 118.1, 128.61, 140.07, 152.57, 166.19, 181.04, 197.23, 214.87, 233.56, 252.82, 273.28, 294.95, 317.8, 352.52, 390.26, 427.12, 465.49, 833.33], "2": [0.21, 0.12, 0.1, 0.09, 0.08, 0.07, 0.07, 0.07, 0.06, 0.06, 0.06, 0.06, 0.06, 0.07, 0.08, 0.11, 0.12, 0.13, 0.14, 0.15, 0.15, 0.16, 0.16, 0.17, 0.17, 0.2, 0.21, 0.22, 0.23, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.37, 0.4, 0.43, 0.46, 0.5, 0.55, 0.59, 0.64, 0.69, 0.74, 0.85, 0.91, 0.98, 1.05, 1.13, 1.19, 1.27, 1.37, 1.46, 1.56, 1.8, 1.92, 2.06, 2.22, 2.41, 2.77, 3, 3.27, 3.57, 3.91, 4.67, 5.12, 5.66, 6.27, 6.97, 8.1, 9, 10.04, 11.21, 12.54, 13.61, 15.26, 17.12, 19.18, 21.47, 23.99, 26.76, 29.82, 33.22, 37.01, 41.28, 46.09, 51.51, 57.6, 64.4, 71.99, 80.42, 89.76, 100.11, 111.53, 124.14, 138.04, 153.31, 170.05, 188.36, 208.32, 229.99, 253.43, 278.66, 305.67, 334.39, 374.03, 415.61, 463.77, 516.22, 833.33]};
@@ -408,31 +409,46 @@ const DL={save:async({filename,data})=>{
 $('pvSave').hidden=false;$('pvImgSave').hidden=false;
 async function renderSheet(){
  await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
- const head=$('th').innerHTML,ihd=$('ihd').innerHTML,tn=$('tn').textContent;
- const d=document.createElement('div');d.className='pdfpage';
- d.innerHTML=`<div class="ilt">投保利益表</div>${ihd}<div class="il"><table><thead>${head}</thead><tbody></tbody></table></div><div class="pf"></div>`;
- const tb=d.querySelector('.il tbody');[...$('tb').children].forEach(tr=>tb.appendChild(tr.cloneNode(true)));
- d.querySelector('.pf').textContent=tn+'　本表為預估試算，實際以保險公司建議書及保單條款為準。';
- document.body.appendChild(d);
- try{const W=d.scrollWidth,H=d.scrollHeight;
-  const cv=await html2canvas(d,{scale:2,backgroundColor:'#ffffff',useCORS:true,x:0,y:0,scrollX:0,scrollY:0,width:W,height:H,windowWidth:W,windowHeight:H});
-  return{url:cv.toDataURL('image/jpeg',.92),cv,W,H}}finally{d.remove()}
+ const head=$('th').innerHTML,ihd=$('ihd').innerHTML,tn=$('tn').textContent,rows=[...$('tb').children];
+ const note=tn+'　本表為預估試算，實際以保險公司建議書及保單條款為準。';
+ // 量表格自然寬度，決定直式或橫式
+ const probe=document.createElement('div');probe.className='pdfpage';probe.style.width='auto';
+ probe.innerHTML=`<div class="il"><table style="width:auto"><thead>${head}</thead><tbody></tbody></table></div>`;
+ rows.slice(0,3).forEach(tr=>probe.querySelector('.il tbody').appendChild(tr.cloneNode(true)));
+ document.body.appendChild(probe);const nat=probe.querySelector('table').scrollWidth;probe.remove();
+ let land=false,CW=760,fs=12;
+ if(nat>CW){land=true;CW=1100;if(nat>CW)fs=Math.max(8,Math.floor(12*CW/nat*10)/10)}
+ const CH=Math.floor(land?CW*190/277:CW*277/190);
+ const mk=(first)=>{const d=document.createElement('div');d.className='pdfpage pg';d.style.width=CW+'px';d.style.height=CH+'px';d.style.setProperty('--fs',fs+'px');
+  d.innerHTML=(first?`<div class="ilt">投保利益表</div>${ihd}`:`<div class="ilt sm">投保利益表（續）</div>`)+`<div class="il"><table><thead>${head}</thead><tbody></tbody></table></div><div class="pf"><span class="pn"></span><span class="nt"></span></div>`;
+  document.body.appendChild(d);return d};
+ const pages=[];let i=0;
+ while(i<rows.length){const d=mk(pages.length===0),tb=d.querySelector('.il tbody');d.querySelector('.nt').textContent=note;let n=0;
+  while(i<rows.length){const tr=rows[i].cloneNode(true);tb.appendChild(tr);if(d.scrollHeight>CH&&n>0){tr.remove();break}i++;n++}
+  pages.push(d)}
+ try{const out=[];
+  for(let k=0;k<pages.length;k++){const d=pages[k];d.querySelector('.pn').textContent=`第 ${k+1} / ${pages.length} 頁`;if(k<pages.length-1)d.querySelector('.nt').textContent='';
+   const cv=await html2canvas(d,{scale:2,backgroundColor:'#ffffff',useCORS:true,x:0,y:0,scrollX:0,scrollY:0,width:CW,height:CH,windowWidth:CW,windowHeight:CH});
+   out.push({url:cv.toDataURL('image/jpeg',.92),cv})}
+  return{pages:out,land,W:CW,H:CH}}finally{pages.forEach(d=>d.remove())}
 }
 async function openPDF(){
  const btn=$('pdfBtn'),st=$('pdfMsg');if(!last_||!last_.rows)return;
  btn.disabled=true;st.textContent='產生中…';
- try{PV=await renderSheet();$('pvImg').src=PV.url;$('pv').hidden=false;document.body.style.overflow='hidden';st.textContent='';$('pvMsg').textContent=''}
+ try{PV=await renderSheet();$('pvImgs').innerHTML='';PV.pages.forEach((p,k)=>{const im=new Image();im.src=p.url;im.alt=`投保利益表 第 ${k+1} 頁`;$('pvImgs').appendChild(im)});
+  $('pvTitle').textContent=`投保利益表（A4 ${PV.land?'橫式':'直式'}・共 ${PV.pages.length} 頁）`;
+  $('pv').hidden=false;document.body.style.overflow='hidden';st.textContent='';$('pvMsg').textContent=''}
  catch(e){st.textContent='產生失敗，請稍後再試。'}
  finally{btn.disabled=false}
 }
-function closePV(){$('pv').hidden=true;document.body.style.overflow='';$('pvImg').removeAttribute('src')}
+function closePV(){$('pv').hidden=true;document.body.style.overflow='';$('pvImgs').innerHTML=''}
 async function savePDF(){
  const m=$('pvMsg'),b=$('pvSave');if(!PV||!DL)return;b.disabled=true;m.textContent='儲存中…';
  try{
   await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-  const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
-  const k=Math.min(190/PV.W,277/PV.H),w=PV.W*k,h=PV.H*k;
-  pdf.addImage(PV.url,'JPEG',(210-w)/2,10,w,h);
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:PV.land?'landscape':'portrait',unit:'mm',format:'a4'});
+  const pw=PV.land?297:210,ph=PV.land?210:297,cw=pw-20,ch=ph-20;
+  PV.pages.forEach((p,k)=>{if(k)pdf.addPage('a4',PV.land?'landscape':'portrait');pdf.addImage(p.url,'JPEG',10,10,cw,ch)});
   await DL.save({filename:fn()+'.pdf',data:pdf.output('blob')});m.textContent='完成。';
  }catch(e){m.textContent=e&&e.code==='declined'?'已取消。':'儲存失敗。'}
  finally{b.disabled=false}
@@ -440,7 +456,7 @@ async function savePDF(){
 $('pdfBtn').addEventListener('click',openPDF);$('pvClose').addEventListener('click',closePV);$('pvSave').addEventListener('click',savePDF);
 
 const fn=()=>{const o=last_||{};return `投保利益表_${o.age??''}歲_${o.P?Math.round(o.P/1e4)+'萬':''}`};
-const pngBlob=()=>new Promise((ok,no)=>PV.cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png'));
+const pngBlob=()=>new Promise((ok,no)=>{const cs=PV.pages.map(p=>p.cv),g=24,w=cs[0].width,h=cs.reduce((t,c)=>t+c.height,0)+g*(cs.length-1);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#e6e6e6';x.fillRect(0,0,w,h);let y=0;cs.forEach(cv=>{x.drawImage(cv,0,y);y+=cv.height+g});c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png')});
 async function saveImg(){
  const m=$('pvMsg'),b=$('pvImgSave');if(!PV||!DL)return;b.disabled=true;m.textContent='儲存中…';
  try{await DL.save({filename:fn()+'.png',data:await pngBlob()});m.textContent='完成。'}
